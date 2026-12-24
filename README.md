@@ -97,7 +97,7 @@ Link this folder on a Wormation development server: open **Admin settings → Pl
 Development → Linked directories**, add the folder and approve the shown access. Add
 the **Dev** node to a flow, choose **Generate example** and run the draft. After a
 change, run `sh build.sh` and test again. See
-[development links](https://docs.wormation.com/development/local-links.html).
+[development links](https://docs.wormation.com/wormation/next/development/local-links.html#callback-triggers).
 
 To test, build and pack a release:
 
