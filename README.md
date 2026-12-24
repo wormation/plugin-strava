@@ -9,8 +9,8 @@ credential.
 
 ## Requirements
 
-- Wormation with plugin callback triggers on the server and all workers, and
-  plugin protocol `0.3.0` active
+- A Wormation release after 0.60.0 on the server and all workers, with plugin
+  protocol `0.3.0` active. Version 0.60.0 and older reject this package.
 - A [Strava API application](https://developers.strava.com/docs/getting-started/)
 - A public HTTPS address for your Wormation server
 
