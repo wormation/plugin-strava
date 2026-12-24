@@ -33,7 +33,7 @@
           },
           {
             "id": "activity",
-            "type": "tenantpkg.strava.strava.activity@0.1.0:5a5ece15aa8083913079e748dbabdec48543cd82623d585f4f73a40bc91b9afb",
+            "type": "tenantpkg.strava.strava.activity@0.1.0:d5a697a0cc67325909fc60fba841628c406f26d046344c75b1fd5ee900dd6845",
             "position": {
               "x": 0,
               "y": 0
