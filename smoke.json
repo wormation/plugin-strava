@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "variables": {},
+  "flows": [
+    {
+      "key": "d5b8a5a7-6d0f-4d50-9d0a-6a5c3a4d3f43",
+      "name": "Strava · Activity hints",
+      "credentials": [],
+      "settings": {
+        "tags": [
+          "node-smoke-test"
+        ]
+      },
+      "definition": {
+        "edges": [
+          {
+            "from": "activity",
+            "to": "observe"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "guide",
+            "type": "core.note",
+            "name": "Setup",
+            "position": {
+              "x": 0,
+              "y": -260
+            },
+            "config": {
+              "text": "Ask an administrator to configure the Strava callback and link the athlete. Enter your application and athlete IDs, then publish and activate. The output is an unverified hint."
+            }
+          },
+          {
+            "id": "activity",
+            "type": "tenantpkg.strava.strava.activity@0.1.0:5a5ece15aa8083913079e748dbabdec48543cd82623d585f4f73a40bc91b9afb",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "config": {
+              "applicationId": "111",
+              "athleteId": "222",
+              "aspects": "create,update,delete"
+            }
+          },
+          {
+            "id": "observe",
+            "type": "core.noop",
+            "position": {
+              "x": 240,
+              "y": 0
+            },
+            "config": {}
+          }
+        ]
+      }
+    }
+  ]
+}

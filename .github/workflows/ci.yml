@@ -1,0 +1,58 @@
+name: Check Strava plugin
+on:
+  workflow_call:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.99.0 --profile minimal --component rustfmt,clippy
+      - run: cargo +1.99.0 fmt --all --check
+      - run: cargo +1.99.0 clippy --locked --all-targets -- -D warnings
+      - run: cargo +1.99.0 test --locked
+      - id: build
+        uses: wormation/plugin-release-action@63300d4ba02cb55041efa58ec31063603715ed14
+      - run: wasm-tools validate plugin.wasm
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: wormation/wormation
+          ref: 85d8f4c0ce24de08271675166faac6fd070b45cb
+          path: core
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+      - name: Build the isolated server and worker
+        working-directory: core
+        env:
+          CARGO_INCREMENTAL: '0'
+          CARGO_PROFILE_DEV_DEBUG: '0'
+          CARGO_BUILD_JOBS: '2'
+          RUSTUP_TOOLCHAIN: '1.99.0'
+        run: |
+          npm install --global pnpm@12.23.0
+          pnpm install --frozen-lockfile
+          cargo build --locked -p wormation-server -p wormation-worker
+      - name: Compare the installed bundle with the original node
+        env:
+          BUNDLE: ${{ steps.build.outputs.bundle-path }}
+        run: |
+          python3 -Bu parity.py --wormation core --bundle "$BUNDLE" --export-smoke target/ci-smoke.json
+          cp "$BUNDLE" target/strava.wormation-plugin
+      - name: Verify the release example uses the packaged component
+        if: github.ref_type == 'tag'
+        run: cmp smoke.json target/ci-smoke.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: strava-candidate
+          path: |
+            target/ci-smoke.json
+            target/strava.wormation-plugin
+          if-no-files-found: error
