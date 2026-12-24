@@ -18,12 +18,12 @@ jobs:
       - run: cargo +1.99.0 clippy --locked --all-targets -- -D warnings
       - run: cargo +1.99.0 test --locked
       - id: build
-        uses: wormation/plugin-release-action@63300d4ba02cb55041efa58ec31063603715ed14
+        uses: wormation/plugin-release-action@7cf00efad847bdbba88843e5c028439815819039
       - run: wasm-tools validate plugin.wasm
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: wormation/wormation
-          ref: 85d8f4c0ce24de08271675166faac6fd070b45cb
+          ref: 3b39c0127b7426fe5e6f469ceea0a4069d286e83
           path: core
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
